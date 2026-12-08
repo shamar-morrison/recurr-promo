@@ -4,7 +4,7 @@ Promotional site for [Recurr on Google Play](https://play.google.com/store/apps/
 
 ## Development
 
-Run `npm ci`, then `npm run dev`. To build the static site, run `npm run build` and publish the `dist/` directory. Use `npm run preview` to serve the production build locally.
+Run `pnpm install --frozen-lockfile`, then `pnpm dev`. To build the static site, run `pnpm build` and publish the `dist/` directory. Use `pnpm preview` to serve the production build locally.
 
 ## Social sharing
 
