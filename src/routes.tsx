@@ -8,6 +8,7 @@ import Guides, { guidesCrumbs } from './pages/Guides';
 import GuideTrack, { trackCrumbs, trackDescription, trackHeadline, trackPath } from './pages/GuideTrack';
 import GuideCancel, { cancelCrumbs, cancelDescription, cancelHeadline, cancelPath } from './pages/GuideCancel';
 import NotFound from './pages/NotFound';
+import { Privacy, privacyCrumbs, privacyPath, Terms, termsCrumbs, termsPath } from './pages/Legal';
 
 const faqLd = (items: { q: string; a: string }[]): JsonLd => ({
   '@context': 'https://schema.org',
@@ -64,6 +65,18 @@ export const routes: SiteRoute[] = [
     title: 'How to Cancel Subscriptions on Android (Google Play) | Recurr',
     description: cancelDescription,
     jsonLd: [breadcrumbLd(cancelCrumbs), articleLd({ path: cancelPath, headline: cancelHeadline, description: cancelDescription })],
+  },
+  {
+    path: privacyPath, Component: Privacy,
+    title: 'Privacy Policy | Recurr',
+    description: 'How the Recurr subscription tracker collects, uses and protects your information, and how to delete your Recurr account and data.',
+    jsonLd: [breadcrumbLd(privacyCrumbs)],
+  },
+  {
+    path: termsPath, Component: Terms,
+    title: 'Terms of Service | Recurr',
+    description: 'The terms of service for Recurr, the subscription tracker and bill reminder app for Android.',
+    jsonLd: [breadcrumbLd(termsCrumbs)],
   },
 ];
 

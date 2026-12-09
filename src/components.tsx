@@ -103,8 +103,8 @@ function Footer() {
         <a href="/guides">All guides</a>
       </div>
       <div className="footer-links"><h2>Legal</h2>
-        <a href="https://privacy-policies-psi.vercel.app/recurr/privacy">Privacy policy</a>
-        <a href="https://privacy-policies-psi.vercel.app/recurr/terms">Terms of service</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of service</a>
       </div>
     </div>
     <div className="footer-base"><small>© {new Date().getFullYear()} Recurr</small><a href="#top">Back to top <FiArrowUp /></a></div>
@@ -124,11 +124,12 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 }
 
 /** The opening block of an inner page: breadcrumbs, heading and intro. */
-export function PageHero({ crumbs, title, intro }: { crumbs: Crumb[]; title: React.ReactNode; intro: string }) {
+export function PageHero({ crumbs, title, intro, note }: { crumbs: Crumb[]; title: React.ReactNode; intro: string; note?: string }) {
   return <section className="page-hero"><div className="wrap page-col">
     <Breadcrumbs crumbs={crumbs} />
     <h1>{title}</h1>
     <p className="lede">{intro}</p>
+    {note && <p className="page-note">{note}</p>}
   </div></section>;
 }
 
