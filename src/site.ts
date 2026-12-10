@@ -54,7 +54,7 @@ export const appLd: JsonLd = {
   name: 'Recurr: Subscription Manager',
   alternateName: 'Recurr',
   description:
-    'Subscription tracker and bill reminder for Android. Track renewals, free trials and recurring spending in one place.',
+    'Subscription tracker and bill reminder app. Track renewals, free trials and recurring spending in one place.',
   operatingSystem: 'ANDROID',
   applicationCategory: 'FinanceApplication',
   url: SITE_URL + '/',

@@ -4,7 +4,7 @@ import type { Crumb } from '../site';
 export const billRemindersCrumbs: Crumb[] = [{ name: 'Home', path: '/' }, { name: 'Bill reminders', path: '/bill-reminders' }];
 
 export const billRemindersFaq = [
-  { q: 'Why didn’t I get a reminder?', a: 'Recurr can only remind you if Android allows it to send notifications. If a reminder didn’t arrive, check that notifications are turned on for Recurr in your phone’s settings. Recurr also lets you know in the app when notifications are off.' },
+  { q: 'Why didn’t I get a reminder?', a: 'Recurr can only remind you if your phone allows it to send notifications. If a reminder didn’t arrive, check that notifications are turned on for Recurr in your phone’s settings. Recurr also lets you know in the app when notifications are off.' },
   { q: 'Can I get reminded about bills that aren’t subscriptions?', a: 'Yes. Any payment that repeats on a schedule works: rent, phone plans, insurance, gym memberships or loan repayments. Add it as a custom entry with its price, billing cycle and next payment date.' },
   { q: 'Can I change a reminder later?', a: 'Yes. Edit the subscription to change how far ahead you are reminded, or snooze a single reminder from the reminders list without changing the others.' },
   { q: 'How many reminders can I set?', a: 'The free plan includes reminders for your subscriptions. Premium, a one-time purchase, removes the limit so you can set as many as you need.' },

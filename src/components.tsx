@@ -82,14 +82,14 @@ export function Download() {
       const Mark = subscriptionMarks[(i + side * 4) % subscriptionMarks.length];
       return <span key={i}><Mark focusable="false" /></span>;
     })}</div>)}</div>
-    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>Track every payment.</h2><p>Bring your recurring payments together with Recurr. Free on Android.</p><Stores /></FadeIn>
+    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>Track every payment.</h2><p>Bring your recurring payments together with Recurr. Free to download.</p><Stores /></FadeIn>
   </section>;
 }
 
 function Footer() {
   return <footer className="site-footer"><div className="wrap">
     <div className="footer-grid">
-      <div><Brand /><p>Your subscriptions and renewals, at a glance. A subscription tracker and bill reminder for Android.</p></div>
+      <div><Brand /><p>Your subscriptions and renewals, at a glance. A subscription tracker and bill reminder app.</p></div>
       <div className="footer-links"><h2>Product</h2>
         <a href="/#features">Features</a>
         <a href="/bill-reminders">Bill reminders</a>

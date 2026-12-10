@@ -21,21 +21,21 @@ export interface SiteRoute extends PageMeta { Component: ComponentType }
 export const routes: SiteRoute[] = [
   {
     path: '/', Component: Home,
-    title: 'Recurr: Subscription Tracker & Bill Reminder App for Android',
+    title: 'Recurr: Subscription Tracker & Bill Reminder App',
     socialTitle: 'Recurr — Track every subscription in one place.',
     description: 'Track subscriptions, free trials and recurring bills in one place. Get reminded before every renewal and see what you spend each month and year.',
     jsonLd: [websiteLd, appLd, faqLd(homeFaq)],
   },
   {
     path: '/bill-reminders', Component: BillReminders,
-    title: 'Subscription & Bill Reminder App for Android | Recurr',
+    title: 'Subscription & Bill Reminder App | Recurr',
     description: 'Get reminded from one day to one month before each subscription or bill renews, at the time you choose. Snooze reminders and get a weekly summary.',
     jsonLd: [breadcrumbLd(billRemindersCrumbs), faqLd(billRemindersFaq)],
   },
   {
     path: '/free-trial-tracker', Component: FreeTrialTracker,
     title: 'Free Trial Tracker: Cancel Before You’re Charged | Recurr',
-    description: 'Track every free trial’s end date and get reminded before the first charge. Recurr is a free trial tracker and subscription manager for Android.',
+    description: 'Track every free trial’s end date and get reminded before the first charge. Recurr is a free trial tracker and subscription manager.',
     jsonLd: [breadcrumbLd(freeTrialCrumbs), faqLd(freeTrialFaq)],
   },
   {
@@ -75,7 +75,7 @@ export const routes: SiteRoute[] = [
   {
     path: termsPath, Component: Terms,
     title: 'Terms of Service | Recurr',
-    description: 'The terms of service for Recurr, the subscription tracker and bill reminder app for Android.',
+    description: 'The terms of service for Recurr, the subscription tracker and bill reminder app.',
     jsonLd: [breadcrumbLd(termsCrumbs)],
   },
 ];
@@ -83,5 +83,5 @@ export const routes: SiteRoute[] = [
 export const notFoundRoute: SiteRoute = {
   path: '/404', Component: NotFound, noindex: true,
   title: 'Page not found | Recurr',
-  description: 'This page doesn’t exist. Head back to Recurr, the subscription tracker and bill reminder for Android.',
+  description: 'This page doesn’t exist. Head back to Recurr, the subscription tracker and bill reminder app.',
 };

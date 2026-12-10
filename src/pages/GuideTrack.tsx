@@ -61,7 +61,7 @@ export default function GuideTrack() {
       <p>When you cancel something, make sure you cancel with whoever bills you. Our guide to <a href="/guides/cancel-subscriptions-android">cancelling subscriptions on Android</a> covers Google Play and services that bill you directly.</p>
 
       <h2>Tracking subscriptions with Recurr</h2>
-      <p><a href="/">Recurr</a> is a free subscription tracker for Android that handles steps 2 to 5 for you:</p>
+      <p><a href="/">Recurr</a> is a free subscription tracker that handles steps 2 to 5 for you:</p>
       <ul>
         <li>Pick from more than 130 ready-made services, add your own, or import a CSV file.</li>
         <li>See your monthly and yearly total, in any currency, with a breakdown by category.</li>

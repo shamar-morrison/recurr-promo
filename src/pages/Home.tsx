@@ -27,7 +27,7 @@ const moreFeatures = [
 ];
 
 export const homeFaq = [
-  { q: 'Is Recurr free?', a: 'Yes. Recurr is free to download and use on Android. Premium is a one-time purchase, not a subscription, and unlocks unlimited subscriptions and reminders, category budgets, detailed reports, receipts, data export and calendar export.' },
+  { q: 'Is Recurr free?', a: 'Yes. Recurr is free to download and use. Premium is a one-time purchase, not a subscription, and unlocks unlimited subscriptions and reminders, category budgets, detailed reports, receipts, data export and calendar export.' },
   { q: 'Does Recurr connect to my bank account?', a: 'No. Recurr never asks for bank logins. You add subscriptions yourself, either from more than 130 ready-made services or as your own custom entries, or you import them from a CSV file.' },
   { q: 'How do subscription reminders work?', a: 'For each subscription, choose when you want to hear about the next charge: one, two or three days before, one or two weeks before, or one month before. You also choose the hour, and you can snooze a reminder from the reminders list.' },
   { q: 'Can Recurr track free trials?', a: 'Yes. Mark a subscription as a free trial, enter when it started and how long it lasts, and Recurr reminds you before the first charge. Once the trial ends, it is tracked as a regular subscription.' },
@@ -54,7 +54,7 @@ function Hero() {
   return <section className="hero"><div className="wrap hero-grid">
     <div className="hero-copy">
       <h1>Track every subscription <em>in one place.</em></h1>
-      <p>Recurr is a subscription tracker and bill reminder for Android. See what you pay for, when it renews, and how much it all adds up to.</p>
+      <p>Recurr is a subscription tracker and bill reminder app. See what you pay for, when it renews, and how much it all adds up to.</p>
       <Stores />
     </div>
     <HeroArt />
