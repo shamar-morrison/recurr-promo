@@ -122,8 +122,8 @@ function Pricing() {
       <article className="plan plan-premium">
         <div className="plan-top">
           <h3>Premium <span className="plan-badge">Lifetime</span></h3>
-          <p className="plan-price">Pay once</p>
-          <p className="plan-note">No subscription. No renewals.</p>
+          <p className="plan-price">$4.99</p>
+          <p className="plan-note">Pay once. No subscription, no renewals.</p>
           <a className="plan-button" href={PLAY_URL}>Download Recurr <FiArrowUpRight /></a>
         </div>
         <p className="plan-includes">Everything in Free, plus:</p>
