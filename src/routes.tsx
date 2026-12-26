@@ -21,9 +21,10 @@ export interface SiteRoute extends PageMeta { Component: ComponentType }
 export const routes: SiteRoute[] = [
   {
     path: '/', Component: Home,
-    title: 'Recurr: Subscription Tracker & Bill Reminder App',
+    title: 'Subscription Tracker for Android: No Bank Login | Recurr',
     socialTitle: 'Recurr — Track every subscription in one place.',
-    description: 'Track subscriptions, free trials and recurring bills in one place. Get reminded before every renewal and see what you spend each month and year.',
+    description: 'Recurr is a subscription manager for Android. Get reminded before renewals and free trials charge you, and see what you spend. No bank account to link.',
+    updated: '2026-12-26',
     jsonLd: [websiteLd, appLd, faqLd(homeFaq)],
   },
   {

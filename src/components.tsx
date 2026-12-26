@@ -5,9 +5,11 @@ import { SiNetflix } from 'react-icons/si';
 import { FiArrowUpRight, FiArrowUp, FiChevronRight } from 'react-icons/fi';
 import { PLAY_URL, type Crumb } from './site';
 
-const assets = import.meta.glob<string>('../images/*.jpg', { eager: true, import: 'default' });
-export type ShotId = 205 | 206 | 207 | 208 | 209 | 210;
-export const shot = (id: ShotId) => assets[`../images/telegram-cloud-photo-size-1-4954391385104650${id}-y.jpg`];
+// WebP copies, 400 and 576 pixels wide, of the original captures in images/.
+const assets = import.meta.glob<string>('../images/webp/*.webp', { eager: true, import: 'default' });
+const shotNames = { 206: 'recurr-renewal-calendar', 208: 'recurr-spending-insights', 209: 'recurr-payment-history', 210: 'recurr-subscriptions' } as const;
+export type ShotId = keyof typeof shotNames;
+const shot = (id: ShotId, width: 400 | 576) => assets[`../images/webp/${shotNames[id]}-${width}.webp`];
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 function subscribeReduced(onChange: () => void) {
@@ -51,14 +53,15 @@ export function Stores() {
   </div>;
 }
 
-export function Phone({ image, alt, className = '', id }: { image: ShotId; alt: string; className?: string; id?: string }) {
+/** `eager` is for phones visible on load; the rest load as they near the screen. */
+export function Phone({ image, alt, className = '', id, sizes = 'clamp(220px, 20vw, 280px)', eager = false }: { image: ShotId; alt: string; className?: string; id?: string; sizes?: string; eager?: boolean }) {
   const motionOk = useAllowMotion();
   return <div id={id} className={'phone ' + className}>
     <i className="side" />
     <div className="glass">
       <div className="status" aria-hidden="true"><b>9:41</b><i /><span><FaSignal /><FaWifi /><FaBatteryFull /></span></div>
       <div className="screen"><AnimatePresence initial={false}>
-        <motion.img key={image} src={shot(image)} alt={alt} width="576" height="1280"
+        <motion.img key={image} loading={eager ? 'eager' : 'lazy'} sizes={sizes} srcSet={`${shot(image, 400)} 400w, ${shot(image, 576)} 576w`} src={shot(image, 576)} alt={alt} width="576" height="1280"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: motionOk ? .22 : 0 }} />
       </AnimatePresence></div>
     </div>
@@ -70,7 +73,7 @@ function Header() {
     <div className="nav-right">
       <a href="/#features">Features</a>
       <a href="/guides">Guides</a>
-      <a className="get" href="#download">Get Recurr <FiArrowUpRight /></a>
+      <a className="get" href={PLAY_URL} aria-label="Get Recurr on Google Play">Get Recurr <FiArrowUpRight /></a>
     </div>
   </nav></header>;
 }
@@ -82,7 +85,7 @@ export function Download() {
       const Mark = subscriptionMarks[(i + side * 4) % subscriptionMarks.length];
       return <span key={i}><Mark focusable="false" /></span>;
     })}</div>)}</div>
-    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>Track every payment.</h2><p>Bring your recurring payments together with Recurr. Free to download.</p><Stores /></FadeIn>
+    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>Get Recurr <span className="nowrap">for Android.</span></h2><p>Renewals, free trials and spending in one place. Free to download.</p><Stores /></FadeIn>
   </section>;
 }
 

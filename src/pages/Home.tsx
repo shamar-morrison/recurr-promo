@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaSpotify, FaYoutube } from 'react-icons/fa';
 import { SiNetflix } from 'react-icons/si';
 import { FcGoogle } from 'react-icons/fc';
-import { FiArrowRight, FiCalendar, FiLayers, FiPieChart, FiClock, FiBell, FiGift, FiTarget, FiGlobe, FiUsers, FiXCircle, FiMail, FiRepeat, FiLock, FiZap, FiBarChart2, FiPaperclip, FiDownload, FiUpload, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowRight, FiCalendar, FiLayers, FiPieChart, FiClock, FiBell, FiGift, FiTarget, FiGlobe, FiUsers, FiXCircle, FiMail, FiRepeat, FiLock, FiZap, FiBarChart2, FiPaperclip, FiDownload, FiUpload, FiArrowUpRight, FiShield } from 'react-icons/fi';
 import { Faq, FadeIn, Phone, Stores, useAllowMotion, type ShotId } from '../components';
 import { PLAY_URL } from '../site';
 
@@ -14,13 +14,19 @@ const showcase: { name: string; text: string; image: ShotId; icon: typeof FiLaye
   { name: 'Payment history', text: 'Open a subscription to check past payments, total spending, and the next charge.', image: 209, icon: FiClock },
 ];
 
+const noBankLink = [
+  { icon: FiLayers, name: 'Add what you pay for', text: 'Choose from more than 130 ready-made services, add your own, or import a CSV file. Each one takes a price, a billing cycle and a next payment date.', link: { href: '/guides/how-to-track-subscriptions', label: 'How to find and track your subscriptions' } },
+  { icon: FiPieChart, name: 'See what it adds up to', text: 'Recurr turns weekly, monthly and yearly prices into one monthly and yearly total, and breaks your spending down by category.', link: { href: '/subscription-cost-calculator', label: 'Try the subscription cost calculator' } },
+  { icon: FiShield, name: 'Keep your bank out of it', text: 'There is no bank login to enter. Recurr works from the subscriptions you add, so it never sees your balance or your transactions.', link: { href: '/privacy', label: 'Read the privacy policy' } },
+];
+
 const moreFeatures = [
-  { icon: FiBell, name: 'Renewal reminders', text: 'Get a notification from one day to one month before each charge, at the hour you choose. Snooze it if you need more time.', href: '/bill-reminders' },
-  { icon: FiGift, name: 'Free trial alerts', text: 'Add a trial with its end date and Recurr reminds you before the first charge, so a trial never turns into a surprise payment.', href: '/free-trial-tracker' },
+  { icon: FiBell, name: 'Renewal reminders', text: 'Get a notification from one day to one month before each charge, at the hour you choose. Snooze it if you need more time.', link: { href: '/bill-reminders', label: 'How bill reminders work' } },
+  { icon: FiGift, name: 'Free trial alerts', text: 'Add a trial with its end date and Recurr reminds you before the first charge, so a trial never turns into a surprise payment.', link: { href: '/free-trial-tracker', label: 'How to track a free trial' } },
   { icon: FiTarget, name: 'Budgets', text: 'Set a monthly budget for your subscriptions and see how close you are. Premium adds a budget for each category.' },
   { icon: FiGlobe, name: 'Any currency', text: 'Track each subscription in the currency you pay in, from more than 60 options, and see your totals in your own.' },
   { icon: FiUsers, name: 'Split costs', text: 'Share a family or group plan? Split it equally or by percentage, and your totals count only your share.' },
-  { icon: FiXCircle, name: 'Help cancelling', text: 'Done with a service? Recurr links to where you cancel it, including the Google Play and App Store subscription pages.', href: '/guides/cancel-subscriptions-android' },
+  { icon: FiXCircle, name: 'Help cancelling', text: 'Done with a service? Recurr links to where you cancel it, including the Google Play and App Store subscription pages.', link: { href: '/guides/cancel-subscriptions-android', label: 'How to cancel subscriptions on Android' } },
   { icon: FiMail, name: 'Weekly summary', text: 'One notification with the week’s charges and their total. Weeks with nothing due are skipped.' },
   { icon: FiRepeat, name: 'Import and export', text: 'Bring subscriptions in from a CSV file. Premium exports to CSV or Markdown and adds charges to your calendar.' },
   { icon: FiLock, name: 'App lock', text: 'Require your fingerprint, face or device passcode to open Recurr.' },
@@ -37,12 +43,13 @@ export const homeFaq = [
   { q: 'Is my data private?', a: 'Recurr does not share your data with third parties. Data is encrypted in transit, your subscriptions sync to your account so you can use them on another device, and you can delete your account and data at any time. You can also lock the app with your fingerprint, face or passcode.' },
 ];
 
+const heroSizes = '(max-width: 800px) 34vw, 19vw';
 function HeroArt() {
   const motionOk = useAllowMotion();
   return <div className="hero-art">
     <div className="dot-field" /><div className="orbit orbit-a" /><div className="orbit orbit-b" />
-    <Phone image={206} alt="Recurr renewal calendar screen" className="back" />
-    <Phone image={210} alt="Recurr subscriptions list screen" className="front" />
+    <Phone eager sizes={heroSizes} image={206} alt="Recurr renewal calendar screen" className="back" />
+    <Phone eager sizes={heroSizes} image={210} alt="Recurr subscriptions list screen" className="front" />
     {[FaSpotify, SiNetflix, FcGoogle, FaYoutube].map((Icon, i) => <motion.span aria-hidden="true" key={i} className={'tile tile' + i}
       style={{ rotate: -5 + i * 3 }}
       animate={motionOk ? { y: [0, -5, 0], rotate: [-5 + i * 3, -2 + i * 3, -5 + i * 3] } : undefined}
@@ -53,9 +60,10 @@ function HeroArt() {
 function Hero() {
   return <section className="hero"><div className="wrap hero-grid">
     <div className="hero-copy">
-      <h1>Track every subscription <em>in one place.</em></h1>
-      <p>Recurr is a subscription tracker and bill reminder app. See what you pay for, when it renews, and how much it all adds up to.</p>
+      <h1>Subscription tracker <em>for Android.</em></h1>
+      <p>Recurr is a subscription manager that reminds you before renewals and free trial charges, and adds up what you spend each month and year. There’s no bank account to link.</p>
       <Stores />
+      <p className="hero-note">Free to download. Premium is a one-time purchase.</p>
     </div>
     <HeroArt />
   </div></section>;
@@ -74,16 +82,28 @@ function Explorer() {
   </FadeIn></section>;
 }
 
+function FeatureCards({ items }: { items: { icon: typeof FiLayers; name: string; text: string; link?: { href: string; label: string } }[] }) {
+  return <div className="card-grid">{items.map(({ icon: Icon, name, text, link }) => <article className="card" key={name}>
+    <span className="choice-icon"><Icon /></span>
+    <h3>{name}</h3>
+    <p>{text}</p>
+    {link && <a className="card-link" href={link.href}>{link.label} <FiArrowRight /></a>}
+  </article>)}</div>;
+}
+
+function NoBankLink() {
+  return <section className="section" aria-labelledby="no-bank-title"><FadeIn className="wrap">
+    <h2 id="no-bank-title" className="section-title">Track subscriptions without <span className="heading-accent">linking a bank account.</span></h2>
+    <p className="section-intro">Some trackers read your transactions to find what you pay for. With Recurr, you add each subscription yourself and decide what it knows.</p>
+    <FeatureCards items={noBankLink} />
+  </FadeIn></section>;
+}
+
 function MoreFeatures() {
   return <section className="section more-features" aria-labelledby="more-features-title"><FadeIn className="wrap">
     <h2 id="more-features-title" className="section-title">Stay ahead of <span className="heading-accent">every renewal.</span></h2>
-    <p className="section-intro">Recurr is a subscription manager built around one question: what is about to charge you? Everything else helps you answer it.</p>
-    <div className="card-grid">{moreFeatures.map(({ icon: Icon, name, text, href }) => <article className="card" key={name}>
-      <span className="choice-icon"><Icon /></span>
-      <h3>{name}</h3>
-      <p>{text}</p>
-      {href && <a className="card-link" href={href}>Learn more<span className="visually-hidden"> about {name.toLowerCase()}</span> <FiArrowRight /></a>}
-    </article>)}</div>
+    <p className="section-intro">Recurr is built around one question: what is about to charge you? Everything else helps you answer it.</p>
+    <FeatureCards items={moreFeatures} />
   </FadeIn></section>;
 }
 
@@ -137,10 +157,10 @@ function HomeFaq() {
   return <section className="section" aria-labelledby="faq-title"><FadeIn className="wrap narrow">
     <h2 id="faq-title" className="section-title">Questions, answered.</h2>
     <Faq items={homeFaq} />
-    <p className="more-reading">New to tracking subscriptions? Read <a href="/guides/how-to-track-subscriptions">how to track your subscriptions</a>, or add up your current ones with the <a href="/subscription-cost-calculator">subscription cost calculator</a>.</p>
+    <p className="more-reading">New to tracking subscriptions? Read <a href="/guides/how-to-track-subscriptions">how to track your subscriptions</a>, add up your current ones with the <a href="/subscription-cost-calculator">subscription cost calculator</a>, or see <a href="/guides/cancel-subscriptions-android">how to cancel subscriptions on Android</a>.</p>
   </FadeIn></section>;
 }
 
 export default function Home() {
-  return <><Hero /><Explorer /><MoreFeatures /><Pricing /><HomeFaq /></>;
+  return <><Hero /><Explorer /><NoBankLink /><MoreFeatures /><Pricing /><HomeFaq /></>;
 }

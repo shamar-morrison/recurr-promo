@@ -32,7 +32,7 @@ for (const route of routes) {
 await write(notFoundRoute, '404.html');
 
 const urls = routes.filter((r) => !r.noindex).map((r) =>
-  `  <url><loc>${pageUrl(r.path)}</loc></url>`);
+  `  <url><loc>${pageUrl(r.path)}</loc>${r.updated ? `<lastmod>${r.updated}</lastmod>` : ''}</url>`);
 await writeFile(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 console.log(`wrote dist/sitemap.xml with ${urls.length} URLs`);

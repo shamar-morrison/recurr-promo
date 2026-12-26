@@ -5,7 +5,9 @@
 
 .hero-copy h1 { font-size: clamp(53px, 5.4vw, 79px); margin: 0 0 23px; }
 .hero-copy em { white-space: nowrap; }
+.hero-copy .hero-note { margin-top: 14px; font-size: 14px; letter-spacing: -.01em; }
 .heading-accent { color: var(--purple); }
+.nowrap { white-space: nowrap; }
 .features { padding-block: clamp(50px, 6vw, 92px); }
 .feature-phone { width: clamp(220px, 20vw, 280px); aspect-ratio: .44; justify-self: center; padding: 0; }
 .feature-phone .glass { background: linear-gradient(to bottom, #f2f3f7 20%, #fff 20%); }
@@ -49,7 +51,7 @@
   .hero { --intro-ease: cubic-bezier(.2,.75,.25,1); }
   .hero-copy > * { animation: hero-rise 520ms var(--intro-ease) backwards; }
   .hero-copy p { animation-delay: 90ms; }
-  .hero-copy .stores { animation-delay: 180ms; }
+  .hero-copy .stores, .hero-copy .hero-note { animation-delay: 180ms; }
   .hero-art .phone { animation: phone-unfold 720ms var(--intro-ease) backwards; }
   .hero-art .back { --start-x: -15%; --start-angle: -3deg; animation-delay: 75ms; }
   .hero-art .front { --start-x: 12%; --start-angle: 2deg; animation-delay: 125ms; }

@@ -16,6 +16,8 @@ export interface PageMeta {
   description: string;
   /** Headline for link previews; defaults to the title. */
   socialTitle?: string;
+  /** Date of the last significant content change (YYYY-MM-DD), for the sitemap's lastmod. */
+  updated?: string;
   /** Keep the page out of search results and the sitemap. */
   noindex?: boolean;
   jsonLd?: JsonLd[];
@@ -54,7 +56,7 @@ export const appLd: JsonLd = {
   name: 'Recurr: Subscription Manager',
   alternateName: 'Recurr',
   description:
-    'Subscription tracker and bill reminder app. Track renewals, free trials and recurring spending in one place.',
+    'Subscription tracker and manager for Android. Get reminded before renewals and free trials charge you, and track recurring spending without linking a bank account.',
   operatingSystem: 'ANDROID',
   applicationCategory: 'FinanceApplication',
   url: SITE_URL + '/',
@@ -62,7 +64,8 @@ export const appLd: JsonLd = {
   installUrl: PLAY_URL,
   image: `${SITE_URL}/recurr.png`,
   screenshot: SOCIAL_IMAGE,
-  inLanguage: ['en', 'es'],
+  inLanguage: ['en', 'es', 'pt', 'fr', 'de'],
+  featureList: ['Renewal reminders', 'Free trial reminders', 'Monthly and yearly spending totals', 'Renewal calendar', 'Payment history', 'Monthly budget'],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 
