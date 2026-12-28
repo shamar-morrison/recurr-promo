@@ -9,15 +9,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const serverDir = join(root, 'dist-server');
-const { render, routes, notFoundRoute, headTags, pageUrl } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, routes, notFoundRoute, headTags, langOf, pageUrl } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
-if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {
-  throw new Error('dist/index.html is missing the <!--app-head--> or <!--app-html--> placeholder');
+for (const part of ['<html lang="en">', '<!--app-head-->', '<!--app-html-->']) {
+  if (!template.includes(part)) throw new Error(`dist/index.html is missing ${part}`);
 }
 
 async function write(route, file) {
   const html = template
+    .replace('<html lang="en">', `<html lang="${langOf(route.path)}">`)
     .replace('<!--app-head-->', headTags(route))
     .replace('<!--app-html-->', render(route.path));
   const out = join(dist, file);

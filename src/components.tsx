@@ -1,15 +1,27 @@
-import { useEffect, useRef, useSyncExternalStore, type PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type PropsWithChildren, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaApple, FaSignal, FaWifi, FaBatteryFull, FaSpotify, FaYoutube, FaDropbox, FaXbox, FaPlaystation, FaAmazon, FaAudible, FaTwitch, FaGoogle } from 'react-icons/fa';
 import { SiNetflix } from 'react-icons/si';
 import { FiArrowUpRight, FiArrowUp, FiChevronRight } from 'react-icons/fi';
-import { PLAY_URL, type Crumb } from './site';
+import { langOf, playUrl, translationsOf, type Crumb } from './site';
+import { commonText } from './text/common';
 
 // WebP copies, 400 and 576 pixels wide, of the original captures in images/.
 const assets = import.meta.glob<string>('../images/webp/*.webp', { eager: true, import: 'default' });
 const shotNames = { 206: 'recurr-renewal-calendar', 208: 'recurr-spending-insights', 209: 'recurr-payment-history', 210: 'recurr-subscriptions' } as const;
 export type ShotId = keyof typeof shotNames;
 const shot = (id: ShotId, width: 400 | 576) => assets[`../images/webp/${shotNames[id]}-${width}.webp`];
+
+/** Path of the page being shown. */
+export const PageContext = createContext('/');
+export const useLang = () => langOf(useContext(PageContext));
+const useCommonText = () => commonText[useLang()];
+
+/** An internal link. On Spanish pages it labels links to pages that only exist in English. */
+export function PageLink({ href, className, icon, children }: PropsWithChildren<{ href: string; className?: string; icon?: ReactNode }>) {
+  const englishOnly = useLang() === 'es' && langOf(href.split('#')[0]) === 'en';
+  return <a className={className} href={href} hrefLang={englishOnly ? 'en' : undefined}>{children}{englishOnly && ' (en inglés)'}{icon && <> {icon}</>}</a>;
+}
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 function subscribeReduced(onChange: () => void) {
@@ -43,13 +55,15 @@ export function FadeIn({ className = '', children }: PropsWithChildren<{ classNa
 }
 
 export function Brand() {
-  return <a className="brand" href="/" aria-label="Recurr home"><img src="/recurr.png" alt="" width="37" height="37" />Recurr</a>;
+  const t = useCommonText();
+  return <a className="brand" href={t.home} aria-label={t.homeLabel}><img src="/recurr.png" alt="" width="37" height="37" />Recurr</a>;
 }
 
 export function Stores() {
+  const t = useCommonText();
   return <div className="stores">
-    <a href={PLAY_URL} aria-label="Get Recurr on Google Play"><img src="/google-play.svg" alt="Get it on Google Play" width="180" height="53" /></a>
-    <span className="apple"><FaApple /><span><small>Coming soon on the</small>App Store</span></span>
+    <a href={playUrl(useLang())} aria-label={t.getLabel}><img src={t.badge} alt={t.badgeAlt} width="180" height="53" /></a>
+    <span className="apple"><FaApple /><span><small>{t.comingSoon}</small>App Store</span></span>
   </div>;
 }
 
@@ -68,49 +82,63 @@ export function Phone({ image, alt, className = '', id, sizes = 'clamp(220px, 20
   </div>;
 }
 
+/** Links to this page in the other language, on pages that have one. */
+function LanguageSwitcher() {
+  const pair = translationsOf(useContext(PageContext));
+  if (!pair) return null;
+  const [lang, name] = useLang() === 'es' ? ['en', 'English'] as const : ['es', 'Español'] as const;
+  return <a className="lang-switch" href={pair[lang]} hrefLang={lang} lang={lang}>
+    <span className="lang-name">{name}</span><span className="lang-code" aria-hidden="true">{lang.toUpperCase()}</span>
+  </a>;
+}
+
 function Header() {
-  return <header id="top"><nav className="wrap" aria-label="Main"><Brand />
+  const t = useCommonText();
+  return <header id="top"><nav className="wrap" aria-label={t.mainNav}><Brand />
     <div className="nav-right">
-      <a href="/#features">Features</a>
-      <a href="/guides">Guides</a>
-      <a className="get" href={PLAY_URL} aria-label="Get Recurr on Google Play">Get Recurr <FiArrowUpRight /></a>
+      <a href={t.featuresHref}>{t.features}</a>
+      <PageLink className="nav-guides" href="/guides">{t.guides}</PageLink>
+      <LanguageSwitcher />
+      <a className="get" href={playUrl(useLang())} aria-label={t.getLabel}>{t.get} <FiArrowUpRight /></a>
     </div>
   </nav></header>;
 }
 
 const subscriptionMarks = [FaSpotify, SiNetflix, FaDropbox, FaXbox, FaAmazon, FaYoutube, FaApple, FaPlaystation, FaTwitch, FaGoogle, FaAudible];
 export function Download() {
+  const t = useCommonText();
   return <section className="download" id="download">
     <div className="subscription-pattern" aria-hidden="true">{[0, 1].map(side => <div className="logo-field" key={side}>{Array.from({ length: 30 }, (_, i) => {
       const Mark = subscriptionMarks[(i + side * 4) % subscriptionMarks.length];
       return <span key={i}><Mark focusable="false" /></span>;
     })}</div>)}</div>
-    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>Get Recurr <span className="nowrap">for Android.</span></h2><p>Renewals, free trials and spending in one place. Free to download.</p><Stores /></FadeIn>
+    <FadeIn className="wrap"><img src="/recurr.png" alt="" width="56" height="56" /><h2>{t.downloadTitle}</h2><p>{t.downloadText}</p><Stores /></FadeIn>
   </section>;
 }
 
 function Footer() {
+  const t = useCommonText();
   return <footer className="site-footer"><div className="wrap">
     <div className="footer-grid">
-      <div><Brand /><p>Your subscriptions and renewals, at a glance. A subscription tracker and bill reminder app.</p></div>
-      <div className="footer-links"><h2>Product</h2>
-        <a href="/#features">Features</a>
-        <a href="/bill-reminders">Bill reminders</a>
-        <a href="/free-trial-tracker">Free trial tracker</a>
-        <a href="/subscription-cost-calculator">Cost calculator</a>
-        <a href={PLAY_URL}>Google Play <FiArrowUpRight /></a>
+      <div><Brand /><p>{t.footerText}</p></div>
+      <div className="footer-links"><h2>{t.product}</h2>
+        <a href={t.featuresHref}>{t.features}</a>
+        <PageLink href="/bill-reminders">{t.billReminders}</PageLink>
+        <PageLink href="/free-trial-tracker">{t.trialTracker}</PageLink>
+        <a href={t.calculatorHref}>{t.calculator}</a>
+        <a href={playUrl(useLang())}>Google Play <FiArrowUpRight /></a>
       </div>
-      <div className="footer-links"><h2>Guides</h2>
-        <a href="/guides/how-to-track-subscriptions">Track your subscriptions</a>
-        <a href="/guides/cancel-subscriptions-android">Cancel subscriptions on Android</a>
-        <a href="/guides">All guides</a>
+      <div className="footer-links"><h2>{t.guides}</h2>
+        <PageLink href="/guides/how-to-track-subscriptions">{t.guideTrack}</PageLink>
+        <PageLink href="/guides/cancel-subscriptions-android">{t.guideCancel}</PageLink>
+        <PageLink href="/guides">{t.allGuides}</PageLink>
       </div>
-      <div className="footer-links"><h2>Legal</h2>
-        <a href="/privacy">Privacy policy</a>
-        <a href="/terms">Terms of service</a>
+      <div className="footer-links"><h2>{t.legal}</h2>
+        <PageLink href="/privacy">{t.privacy}</PageLink>
+        <PageLink href="/terms">{t.terms}</PageLink>
       </div>
     </div>
-    <div className="footer-base"><small>© {new Date().getFullYear()} Recurr</small><a href="#top">Back to top <FiArrowUp /></a></div>
+    <div className="footer-base"><small>© {new Date().getFullYear()} Recurr</small><a href="#top">{t.backToTop} <FiArrowUp /></a></div>
   </div></footer>;
 }
 
@@ -119,7 +147,7 @@ export function Layout({ children }: PropsWithChildren) {
 }
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  return <nav className="crumbs" aria-label="Breadcrumb"><ol>
+  return <nav className="crumbs" aria-label={useCommonText().breadcrumb}><ol>
     {crumbs.map((c, i) => <li key={c.path}>
       {i < crumbs.length - 1 ? <><a href={c.path}>{c.name}</a><FiChevronRight aria-hidden="true" /></> : <span aria-current="page">{c.name}</span>}
     </li>)}

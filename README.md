@@ -10,6 +10,10 @@ Run `pnpm install --frozen-lockfile`, then `pnpm dev`. To build the static site,
 
 Pages are listed in `src/routes.tsx`, each with its title, meta description and structured data (JSON-LD). `pnpm build` pre-renders every page to static HTML (`scripts/prerender.mjs`), so crawlers get the full content without running JavaScript. It also writes `dist/sitemap.xml` from the same list; when a page's content changes in a meaningful way, set its `updated` date there so the sitemap's `lastmod` is right. To add a page, add a component under `src/pages/` and an entry in `routes`; link to it from the footer in `src/components.tsx`.
 
+The home page and the calculator also exist in Spanish, at `/es` and `/es/calculadora-de-suscripciones`. Both languages share the same components; the text is in `src/text/`. The `translations` list in `src/site.ts` pairs the pages, and the hreflang tags and the language switcher come from it. On Spanish pages, link with `PageLink`: it adds "(en inglés)" to links to pages that only exist in English.
+
+`pnpm test` checks how the calculator reads typed prices, with decimal commas and points.
+
 Pages are written as `<path>.html`, which Workers Static Assets serves at `/<path>` with no trailing slash. Unknown URLs get `404.html` with a real 404 status (`not_found_handling: "404-page"` in `wrangler.jsonc`).
 
 `public/robots.txt` points crawlers to the sitemap. Cloudflare adds its managed AI-crawler rules above it.

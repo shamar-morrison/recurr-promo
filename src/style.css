@@ -205,8 +205,31 @@ nav.crumbs, nav.toc { display: block; height: auto; }
   .calc-row output { grid-area: 3 / 1 / 4 / 4; }
   .calc-row output { padding-inline: 0; }
   .calc-row output::before { content: 'Per year: '; font-weight: 400; color: var(--muted); }
+  :lang(es) .calc-row output::before { content: 'Al año: '; }
   .calc-totals { grid-template-columns: 1fr; }
   .nav-right a:not(.get):first-child { display: none; }
+}
+
+/* Spanish text runs longer. */
+.card-link svg { flex-shrink: 0; }
+:lang(es) .download h2 .nowrap { display: block; }
+
+/* Language switcher: the full name on wide screens, the code on phones. */
+.lang-switch { padding-block: 8px; }
+.lang-switch:hover { color: var(--purple); }
+.lang-code { display: none; }
+@media (max-width: 600px) {
+  .lang-code { display: inline; }
+  .lang-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang-switch { min-width: 28px; margin-inline: -6px; text-align: center; }
+  :lang(es) > body .nav-guides { display: none; }
+}
+@media (max-width: 420px) { :lang(es) .hero-copy h1 { font-size: min(14.5vw, 53px); } }
+@media (max-width: 350px) {
+  .nav-right { gap: 8px; }
+  .lang-switch ~ .get { white-space: nowrap; }
+  .lang-switch ~ .get svg { display: none; }
+  :lang(es) .choices { grid-template-columns: 1fr; }
 }
 
 /* Legal pages */

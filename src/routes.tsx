@@ -1,13 +1,15 @@
 import type { ComponentType } from 'react';
 import { appLd, articleLd, breadcrumbLd, websiteLd, type JsonLd, type PageMeta } from './site';
-import Home, { homeFaq } from './pages/Home';
+import Home from './pages/Home';
 import BillReminders, { billRemindersCrumbs, billRemindersFaq } from './pages/BillReminders';
 import FreeTrialTracker, { freeTrialCrumbs, freeTrialFaq } from './pages/FreeTrialTracker';
-import Calculator, { calculatorCrumbs } from './pages/Calculator';
+import Calculator from './pages/Calculator';
 import Guides, { guidesCrumbs } from './pages/Guides';
 import GuideTrack, { trackCrumbs, trackDescription, trackHeadline, trackPath } from './pages/GuideTrack';
 import GuideCancel, { cancelCrumbs, cancelDescription, cancelHeadline, cancelPath } from './pages/GuideCancel';
 import NotFound from './pages/NotFound';
+import { calculatorText } from './text/calculator';
+import { homeText } from './text/home';
 import { Privacy, privacyCrumbs, privacyPath, Terms, termsCrumbs, termsPath } from './pages/Legal';
 
 const faqLd = (items: { q: string; a: string }[]): JsonLd => ({
@@ -25,7 +27,7 @@ export const routes: SiteRoute[] = [
     socialTitle: 'Recurr — Track every subscription in one place.',
     description: 'Recurr is a subscription manager for Android. Get reminded before renewals and free trials charge you, and see what you spend. No bank account to link.',
     updated: '2026-12-26',
-    jsonLd: [websiteLd, appLd, faqLd(homeFaq)],
+    jsonLd: [websiteLd, appLd('en'), faqLd(homeText.en.faq)],
   },
   {
     path: '/bill-reminders', Component: BillReminders,
@@ -43,7 +45,7 @@ export const routes: SiteRoute[] = [
     path: '/subscription-cost-calculator', Component: Calculator,
     title: 'Subscription Cost Calculator: Monthly & Yearly Totals | Recurr',
     description: 'Free subscription calculator. Add weekly, monthly and yearly subscriptions and see what they cost per month, per year and per day.',
-    jsonLd: [breadcrumbLd(calculatorCrumbs), {
+    jsonLd: [breadcrumbLd(calculatorText.en.crumbs), {
       '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Subscription cost calculator',
       applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -78,6 +80,25 @@ export const routes: SiteRoute[] = [
     title: 'Terms of Service | Recurr',
     description: 'The terms of service for Recurr, the subscription tracker and bill reminder app.',
     jsonLd: [breadcrumbLd(termsCrumbs)],
+  },
+  {
+    path: '/es', Component: Home,
+    title: 'Gestor de suscripciones para Android | Recurr',
+    socialTitle: 'Recurr: todas tus suscripciones en un solo lugar.',
+    description: 'Lleva el control de tus pagos recurrentes con Recurr. Recibe avisos antes de cada renovación y mira cuánto gastas, sin vincular tu cuenta bancaria.',
+    updated: '2026-12-28',
+    jsonLd: [appLd('es'), faqLd(homeText.es.faq)],
+  },
+  {
+    path: '/es/calculadora-de-suscripciones', Component: Calculator,
+    title: 'Calculadora de gastos en suscripciones: mes y año | Recurr',
+    description: 'Calculadora de suscripciones gratis. Suma tus planes semanales, mensuales y anuales y descubre cuánto te cuestan al mes, al año y al día.',
+    updated: '2026-12-28',
+    jsonLd: [breadcrumbLd(calculatorText.es.crumbs), {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de gastos en suscripciones', inLanguage: 'es',
+      applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requiere JavaScript',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    }],
   },
 ];
 
