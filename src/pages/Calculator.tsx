@@ -17,13 +17,18 @@ interface Row { key: number; name: string; price: string; cycle: CycleId }
 
 const neverChanges = () => () => {};
 /**
- * Formats amounts. Spanish-speaking countries differ (1.234,50 in Spain and Argentina,
- * 1,234.50 in Mexico and the US), so the Spanish page follows the browser's region.
- * The pre-rendered page uses plain Spanish, then updates once hydrated.
+ * Formats amounts. Countries that share a language can differ (1.234,50 in Spain,
+ * 1,234.50 in Mexico; 1.234,50 in Germany, 1’234.50 in Switzerland), so a page follows
+ * the browser's region when its language matches. Spanish also follows English browsers,
+ * for Spanish speakers in the US. The pre-rendered page uses the first tag below.
  */
+const numberFormats: Record<Lang, [tag: string, follow?: RegExp]> = {
+  en: ['en-US'], es: ['es', /^(es|en)\b/], pt: ['pt-BR', /^pt\b/], fr: ['fr-FR', /^fr\b/], de: ['de-DE', /^de\b/], it: ['it-IT', /^it\b/],
+};
 function useMoney(lang: Lang) {
-  const region = useSyncExternalStore(neverChanges, () => /^(es|en)\b/.test(navigator.language) ? navigator.language : 'es', () => 'es');
-  return new Intl.NumberFormat(lang === 'es' ? region : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const [tag, follow] = numberFormats[lang];
+  const region = useSyncExternalStore(neverChanges, () => follow?.test(navigator.language) ? navigator.language : tag, () => tag);
+  return new Intl.NumberFormat(region, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function CalculatorTool() {
@@ -58,7 +63,7 @@ function CalculatorTool() {
         <select id={`${id}-c${r.key}`} value={r.cycle} onChange={e => update(r.key, { cycle: e.target.value as CycleId })}>
           {cycles.map(c => <option key={c.id} value={c.id}>{t.cycles[c.id]}</option>)}
         </select>
-        <output htmlFor={`${id}-p${r.key} ${id}-c${r.key}`}>{money.format(perYear(r))}</output>
+        <output data-label={t.yearlyInline} htmlFor={`${id}-p${r.key} ${id}-c${r.key}`}>{money.format(perYear(r))}</output>
         <button type="button" className="icon-button" onClick={() => setRows(rs => rs.filter(x => x.key !== r.key))} aria-label={t.remove(r.name, i + 1)}><FiX /></button>
       </div>)}
       <button type="button" className="add-row" onClick={add}><FiPlus /> {t.add}</button>

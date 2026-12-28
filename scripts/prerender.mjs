@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const serverDir = join(root, 'dist-server');
-const { render, routes, notFoundRoute, headTags, langOf, pageUrl } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, routes, notFoundRoute, headTags, htmlLang, pageUrl } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 for (const part of ['<html lang="en">', '<!--app-head-->', '<!--app-html-->']) {
@@ -18,7 +18,7 @@ for (const part of ['<html lang="en">', '<!--app-head-->', '<!--app-html-->']) {
 
 async function write(route, file) {
   const html = template
-    .replace('<html lang="en">', `<html lang="${langOf(route.path)}">`)
+    .replace('<html lang="en">', `<html lang="${htmlLang(route.path)}">`)
     .replace('<!--app-head-->', headTags(route))
     .replace('<!--app-html-->', render(route.path));
   const out = join(dist, file);

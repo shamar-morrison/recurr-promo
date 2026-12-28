@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useRef, useSyncExternalStore, typ
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaApple, FaSignal, FaWifi, FaBatteryFull, FaSpotify, FaYoutube, FaDropbox, FaXbox, FaPlaystation, FaAmazon, FaAudible, FaTwitch, FaGoogle } from 'react-icons/fa';
 import { SiNetflix } from 'react-icons/si';
-import { FiArrowUpRight, FiArrowUp, FiChevronRight } from 'react-icons/fi';
-import { langOf, playUrl, translationsOf, type Crumb } from './site';
+import { FiArrowUpRight, FiArrowUp, FiChevronDown, FiChevronRight } from 'react-icons/fi';
+import { calculatorPaths, homePaths, langOf, langs, languages, playUrl, translationsOf, type Crumb } from './site';
 import { commonText } from './text/common';
 
 // WebP copies, 400 and 576 pixels wide, of the original captures in images/.
@@ -17,10 +17,11 @@ export const PageContext = createContext('/');
 export const useLang = () => langOf(useContext(PageContext));
 const useCommonText = () => commonText[useLang()];
 
-/** An internal link. On Spanish pages it labels links to pages that only exist in English. */
+/** An internal link. On translated pages it labels links to pages that only exist in English. */
 export function PageLink({ href, className, icon, children }: PropsWithChildren<{ href: string; className?: string; icon?: ReactNode }>) {
-  const englishOnly = useLang() === 'es' && langOf(href.split('#')[0]) === 'en';
-  return <a className={className} href={href} hrefLang={englishOnly ? 'en' : undefined}>{children}{englishOnly && ' (en inglés)'}{icon && <> {icon}</>}</a>;
+  const lang = useLang();
+  const englishOnly = lang !== 'en' && langOf(href.split('#')[0]) === 'en';
+  return <a className={className} href={href} hrefLang={englishOnly ? 'en' : undefined}>{children}{englishOnly && ` ${commonText[lang].inEnglish}`}{icon && <> {icon}</>}</a>;
 }
 
 const reducedQuery = '(prefers-reduced-motion: reduce)';
@@ -56,7 +57,7 @@ export function FadeIn({ className = '', children }: PropsWithChildren<{ classNa
 
 export function Brand() {
   const t = useCommonText();
-  return <a className="brand" href={t.home} aria-label={t.homeLabel}><img src="/recurr.png" alt="" width="37" height="37" />Recurr</a>;
+  return <a className="brand" href={homePaths[useLang()]} aria-label={t.homeLabel}><img src="/recurr.png" alt="" width="37" height="37" />Recurr</a>;
 }
 
 export function Stores() {
@@ -82,21 +83,43 @@ export function Phone({ image, alt, className = '', id, sizes = 'clamp(220px, 20
   </div>;
 }
 
-/** Links to this page in the other language, on pages that have one. */
+/** A menu of this page in every language, on pages that are translated. */
 function LanguageSwitcher() {
-  const pair = translationsOf(useContext(PageContext));
-  if (!pair) return null;
-  const [lang, name] = useLang() === 'es' ? ['en', 'English'] as const : ['es', 'Español'] as const;
-  return <a className="lang-switch" href={pair[lang]} hrefLang={lang} lang={lang}>
-    <span className="lang-name">{name}</span><span className="lang-code" aria-hidden="true">{lang.toUpperCase()}</span>
-  </a>;
+  const pages = translationsOf(useContext(PageContext));
+  const current = useLang();
+  const label = useCommonText().language;
+  const ref = useRef<HTMLDetailsElement>(null);
+  // The menu opens without JavaScript; this closes it on Escape or a click elsewhere.
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = ref.current;
+      if (!menu?.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return;
+        menu.querySelector('summary')?.focus();
+      } else if (menu.contains(e.target as Node)) return;
+      menu.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); };
+  }, []);
+  if (!pages) return null;
+  return <details className="lang-switch" ref={ref}>
+    <summary aria-label={`${label}: ${languages[current].name}`}>
+      <span className="lang-name">{languages[current].name}</span><span className="lang-code">{current.toUpperCase()}</span><FiChevronDown aria-hidden="true" />
+    </summary>
+    <ul>{langs.map(l => <li key={l}>
+      <a href={pages[l]} hrefLang={l} lang={languages[l].tag} aria-current={l === current ? 'page' : undefined}>{languages[l].name}</a>
+    </li>)}</ul>
+  </details>;
 }
 
 function Header() {
   const t = useCommonText();
   return <header id="top"><nav className="wrap" aria-label={t.mainNav}><Brand />
     <div className="nav-right">
-      <a href={t.featuresHref}>{t.features}</a>
+      <a href={`${homePaths[useLang()]}#features`}>{t.features}</a>
       <PageLink className="nav-guides" href="/guides">{t.guides}</PageLink>
       <LanguageSwitcher />
       <a className="get" href={playUrl(useLang())} aria-label={t.getLabel}>{t.get} <FiArrowUpRight /></a>
@@ -122,10 +145,10 @@ function Footer() {
     <div className="footer-grid">
       <div><Brand /><p>{t.footerText}</p></div>
       <div className="footer-links"><h2>{t.product}</h2>
-        <a href={t.featuresHref}>{t.features}</a>
+        <a href={`${homePaths[useLang()]}#features`}>{t.features}</a>
         <PageLink href="/bill-reminders">{t.billReminders}</PageLink>
         <PageLink href="/free-trial-tracker">{t.trialTracker}</PageLink>
-        <a href={t.calculatorHref}>{t.calculator}</a>
+        <a href={calculatorPaths[useLang()]}>{t.calculator}</a>
         <a href={playUrl(useLang())}>Google Play <FiArrowUpRight /></a>
       </div>
       <div className="footer-links"><h2>{t.guides}</h2>

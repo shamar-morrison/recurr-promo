@@ -1,16 +1,22 @@
 import type { ReactNode } from 'react';
 import { PageLink } from '../components';
 import type { Crumb, Lang } from '../site';
+import { de } from './de';
+import { fr } from './fr';
+import { it } from './it';
+import { pt } from './pt';
 
 export type CycleId = 'weekly' | 'biweekly' | 'monthly' | 'quarterly' | 'semiannual' | 'yearly';
 
-interface CalculatorText {
+export interface CalculatorText {
   crumbs: Crumb[];
   title: ReactNode; intro: string; note: string; body: ReactNode;
   cycles: Record<CycleId, string>;
   /** Names of the example rows: a video service, a music service and cloud storage. */
   examples: [string, string, string];
   subscription: string; price: string; billed: string; yearlyCost: string;
+  /** Shown before each row's yearly cost on phones, where the column headings are hidden. */
+  yearlyInline: string;
   nameLabel: (n: number) => string; priceLabel: (n: number) => string; cycleLabel: (n: number) => string;
   namePlaceholder: string; add: string; remove: (name: string, n: number) => string;
   perMonth: string; perYear: string; perDay: string;
@@ -23,7 +29,7 @@ const en: CalculatorText = {
   note: 'Use any currency. Nothing you type leaves your browser.',
   cycles: { weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', quarterly: 'Every 3 months', semiannual: 'Every 6 months', yearly: 'Yearly' },
   examples: ['Video streaming', 'Music', 'Cloud storage'],
-  subscription: 'Subscription', price: 'Price', billed: 'Billed', yearlyCost: 'Per year',
+  subscription: 'Subscription', price: 'Price', billed: 'Billed', yearlyCost: 'Per year', yearlyInline: 'Per year: ',
   nameLabel: n => `Subscription ${n} name`, priceLabel: n => `Subscription ${n} price`, cycleLabel: n => `Subscription ${n} billing cycle`,
   namePlaceholder: 'Name', add: 'Add a subscription', remove: (name, n) => `Remove ${name || `subscription ${n}`}`,
   perMonth: 'Per month', perYear: 'Per year', perDay: 'Per day',
@@ -52,7 +58,7 @@ const es: CalculatorText = {
   note: 'Usa una sola moneda a la vez: la calculadora no convierte entre monedas. Las cifras por mes y por día son promedios, no los próximos cobros reales. Puedes escribir los decimales con coma o con punto. Nada de lo que escribes sale de tu navegador.',
   cycles: { weekly: 'Cada semana', biweekly: 'Cada 2 semanas', monthly: 'Cada mes', quarterly: 'Cada 3 meses', semiannual: 'Cada 6 meses', yearly: 'Cada año' },
   examples: ['Streaming de video', 'Música', 'Almacenamiento en la nube'],
-  subscription: 'Suscripción', price: 'Precio', billed: 'Se cobra', yearlyCost: 'Al año',
+  subscription: 'Suscripción', price: 'Precio', billed: 'Se cobra', yearlyCost: 'Al año', yearlyInline: 'Al año: ',
   nameLabel: n => `Nombre de la suscripción ${n}`, priceLabel: n => `Precio de la suscripción ${n}`, cycleLabel: n => `Frecuencia de cobro de la suscripción ${n}`,
   namePlaceholder: 'Nombre', add: 'Agregar una suscripción', remove: (name, n) => `Quitar ${name || `la suscripción ${n}`}`,
   perMonth: 'Promedio al mes', perYear: 'Total al año', perDay: 'Promedio al día',
@@ -75,4 +81,4 @@ const es: CalculatorText = {
   </>,
 };
 
-export const calculatorText: Record<Lang, CalculatorText> = { en, es };
+export const calculatorText: Record<Lang, CalculatorText> = { en, es, pt: pt.calculator, fr: fr.calculator, de: de.calculator, it: it.calculator };

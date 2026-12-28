@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { appLd, articleLd, breadcrumbLd, websiteLd, type JsonLd, type PageMeta } from './site';
+import { appLd, articleLd, breadcrumbLd, calculatorPaths, homePaths, languages, websiteLd, type JsonLd, type Lang, type PageMeta, type TranslatedMeta } from './site';
 import Home from './pages/Home';
 import BillReminders, { billRemindersCrumbs, billRemindersFaq } from './pages/BillReminders';
 import FreeTrialTracker, { freeTrialCrumbs, freeTrialFaq } from './pages/FreeTrialTracker';
@@ -9,7 +9,11 @@ import GuideTrack, { trackCrumbs, trackDescription, trackHeadline, trackPath } f
 import GuideCancel, { cancelCrumbs, cancelDescription, cancelHeadline, cancelPath } from './pages/GuideCancel';
 import NotFound from './pages/NotFound';
 import { calculatorText } from './text/calculator';
+import { de } from './text/de';
+import { fr } from './text/fr';
 import { homeText } from './text/home';
+import { it } from './text/it';
+import { pt } from './text/pt';
 import { Privacy, privacyCrumbs, privacyPath, Terms, termsCrumbs, termsPath } from './pages/Legal';
 
 const faqLd = (items: { q: string; a: string }[]): JsonLd => ({
@@ -19,6 +23,22 @@ const faqLd = (items: { q: string; a: string }[]): JsonLd => ({
 });
 
 export interface SiteRoute extends PageMeta { Component: ComponentType }
+
+/** The home page and calculator in one language other than English. */
+function translatedRoutes(lang: Lang, updated: string, meta: TranslatedMeta): SiteRoute[] {
+  const { crumbs } = calculatorText[lang];
+  return [
+    { path: homePaths[lang], Component: Home, ...meta.home, updated, jsonLd: [appLd(lang), faqLd(homeText[lang].faq)] },
+    {
+      path: calculatorPaths[lang], Component: Calculator, ...meta.calculator, updated,
+      jsonLd: [breadcrumbLd(crumbs), {
+        '@context': 'https://schema.org', '@type': 'WebApplication', name: crumbs[1].name, inLanguage: languages[lang].tag,
+        applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: meta.requiresJavaScript,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      }],
+    },
+  ];
+}
 
 export const routes: SiteRoute[] = [
   {
@@ -81,25 +101,22 @@ export const routes: SiteRoute[] = [
     description: 'The terms of service for Recurr, the subscription tracker and bill reminder app.',
     jsonLd: [breadcrumbLd(termsCrumbs)],
   },
-  {
-    path: '/es', Component: Home,
-    title: 'Gestor de suscripciones para Android | Recurr',
-    socialTitle: 'Recurr: todas tus suscripciones en un solo lugar.',
-    description: 'Lleva el control de tus pagos recurrentes con Recurr. Recibe avisos antes de cada renovación y mira cuánto gastas, sin vincular tu cuenta bancaria.',
-    updated: '2026-12-28',
-    jsonLd: [appLd('es'), faqLd(homeText.es.faq)],
-  },
-  {
-    path: '/es/calculadora-de-suscripciones', Component: Calculator,
-    title: 'Calculadora de gastos en suscripciones: mes y año | Recurr',
-    description: 'Calculadora de suscripciones gratis. Suma tus planes semanales, mensuales y anuales y descubre cuánto te cuestan al mes, al año y al día.',
-    updated: '2026-12-28',
-    jsonLd: [breadcrumbLd(calculatorText.es.crumbs), {
-      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de gastos en suscripciones', inLanguage: 'es',
-      applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requiere JavaScript',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    }],
-  },
+  ...translatedRoutes('es', '2026-12-28', {
+    home: {
+      title: 'Gestor de suscripciones para Android | Recurr',
+      socialTitle: 'Recurr: todas tus suscripciones en un solo lugar.',
+      description: 'Lleva el control de tus pagos recurrentes con Recurr. Recibe avisos antes de cada renovación y mira cuánto gastas, sin vincular tu cuenta bancaria.',
+    },
+    calculator: {
+      title: 'Calculadora de gastos en suscripciones: mes y año | Recurr',
+      description: 'Calculadora de suscripciones gratis. Suma tus planes semanales, mensuales y anuales y descubre cuánto te cuestan al mes, al año y al día.',
+    },
+    requiresJavaScript: 'Requiere JavaScript',
+  }),
+  ...translatedRoutes('pt', '2026-12-28', pt.meta),
+  ...translatedRoutes('fr', '2026-12-28', fr.meta),
+  ...translatedRoutes('de', '2026-12-28', de.meta),
+  ...translatedRoutes('it', '2026-12-28', it.meta),
 ];
 
 export const notFoundRoute: SiteRoute = {
